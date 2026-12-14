@@ -1,0 +1,34 @@
+/* Widget and menu bar */
+"Ready" = "Pronto";
+"Ready: the session starts when you type or click" = "Pronto: la sessione parte quando scrivi o clicchi";
+"Take a break" = "Fai una pausa";
+"Session ended %@ ago: take a break" = "Sessione finita da %@: fai una pausa";
+"Session" = "Sessione";
+"Session running: break in %@" = "Sessione in corso: pausa tra %@";
+"On a break" = "In pausa";
+"On a break: %@ to go" = "In pausa: ancora %@";
+
+/* Menu */
+"Restart session" = "Ricomincia sessione";
+"Hide widget" = "Nascondi riquadro";
+"Show widget" = "Mostra riquadro";
+"Settings…" = "Impostazioni…";
+"Settings" = "Impostazioni";
+"Quit Mindfulness Timer" = "Esci da Mindfulness Timer";
+
+/* Notifications */
+"Still working?" = "Ancora al lavoro?";
+"The session ended %lld min ago. Take a %lld-minute break." = "La sessione è finita da %1$lld min. Prenditi %2$lld minuti di pausa.";
+"Time for a break" = "È ora di una pausa";
+"You've worked for %lld minutes. Step away for %lld minutes: stand up, breathe, look into the distance." = "Hai lavorato %1$lld minuti. Stacca per %2$lld minuti: alzati, respira, guarda lontano.";
+"Break complete" = "Pausa completata";
+"A new %lld-minute session starts when you get back." = "Quando riprendi parte una nuova sessione di %lld minuti.";
+
+/* Settings */
+"Duration" = "Durata";
+"Break" = "Pausa";
+"The session starts at the first keystroke or click. When it ends you get an alert, repeated every minute while you keep working." = "La sessione parte al primo tasto o clic. Quando finisce ricevi un avviso, ripetuto ogni minuto finché continui a lavorare.";
+"Idle" = "Inattività";
+"Pause after" = "Pausa dopo";
+"After this many seconds without keyboard, mouse or trackpad, the time counts as a break, even mid-session. If the break reaches its length, the next session starts from zero; if you come back sooner, it picks up where it left off." = "Dopo questi secondi senza tastiera, mouse o trackpad il tempo conta come pausa, anche a metà sessione. Se la pausa arriva alla durata impostata, la sessione successiva riparte da zero; se torni prima, riprende da dove era.";
+"Open at login" = "Apri all'accesso";

@@ -45,6 +45,7 @@ final class TimerModel {
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
         observeSystem()
+        logger.notice("Started, idle for \(Self.secondsSinceLastInput(), privacy: .public) s")
         tick()
     }
 
@@ -152,50 +153,50 @@ extension WidgetDisplay {
         switch engine.phase {
         case .ready:
             self = WidgetDisplay(
-                caption: "Pronto",
+                caption: String(localized: "Ready"),
                 time: Self.clock(settings.sessionLength, roundingUp: true),
                 progress: 0,
                 tint: .gray,
                 symbol: "leaf",
                 isAlert: false,
                 countsDown: true,
-                summary: "Pronto: la sessione parte quando scrivi o clicchi"
+                summary: String(localized: "Ready: the session starts when you type or click")
             )
         case .working where engine.isOverdue:
             let late = Self.clock(engine.overdueBy, roundingUp: false)
             self = WidgetDisplay(
-                caption: "Fai una pausa",
+                caption: String(localized: "Take a break"),
                 time: "+" + late,
                 progress: 1,
                 tint: .orange,
                 symbol: "cup.and.saucer.fill",
                 isAlert: true,
                 countsDown: false,
-                summary: "Sessione finita da \(late): fai una pausa"
+                summary: String(localized: "Session ended \(late) ago: take a break")
             )
         case .working:
             let left = Self.clock(engine.remainingWork, roundingUp: true)
             self = WidgetDisplay(
-                caption: "Sessione",
+                caption: String(localized: "Session"),
                 time: left,
                 progress: engine.workTime / max(settings.sessionLength, 1),
                 tint: .accentColor,
                 symbol: "timer",
                 isAlert: false,
                 countsDown: true,
-                summary: "Sessione in corso: pausa tra \(left)"
+                summary: String(localized: "Session running: break in \(left)")
             )
         case .onBreak:
             let left = Self.clock(engine.breakRemaining(at: now), roundingUp: true)
             self = WidgetDisplay(
-                caption: "In pausa",
+                caption: String(localized: "On a break"),
                 time: left,
                 progress: engine.breakElapsed(at: now) / max(settings.breakLength, 1),
                 tint: .mint,
                 symbol: "figure.mind.and.body",
                 isAlert: false,
                 countsDown: true,
-                summary: "In pausa: ancora \(left)"
+                summary: String(localized: "On a break: \(left) to go")
             )
         }
     }

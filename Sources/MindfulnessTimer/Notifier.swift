@@ -27,14 +27,14 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         if isReminder {
             let late = max(1, Self.minutes(overdueBy))
             post(
-                title: "Ancora al lavoro?",
-                body: "La sessione è finita da \(late) min. Prenditi \(breakMinutes) minuti di pausa.",
+                title: String(localized: "Still working?"),
+                body: String(localized: "The session ended \(late) min ago. Take a \(breakMinutes)-minute break."),
                 isBreakAlert: true
             )
         } else {
             post(
-                title: "È ora di una pausa",
-                body: "Hai lavorato \(Self.minutes(settings.sessionLength)) minuti. Stacca per \(breakMinutes) minuti: alzati, respira, guarda lontano.",
+                title: String(localized: "Time for a break"),
+                body: String(localized: "You've worked for \(Self.minutes(settings.sessionLength)) minutes. Step away for \(breakMinutes) minutes: stand up, breathe, look into the distance."),
                 isBreakAlert: true
             )
         }
@@ -42,8 +42,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     func breakOver(settings: TimerSettings) {
         post(
-            title: "Pausa completata",
-            body: "Quando riprendi parte una nuova sessione di \(Self.minutes(settings.sessionLength)) minuti.",
+            title: String(localized: "Break complete"),
+            body: String(localized: "A new \(Self.minutes(settings.sessionLength))-minute session starts when you get back."),
             isBreakAlert: false
         )
     }

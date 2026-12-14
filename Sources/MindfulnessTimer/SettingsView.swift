@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -9,24 +10,24 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
-                stepperRow("Sessione", value: $sessionMinutes, range: 1...240, step: 1, unit: "min")
-                stepperRow("Pausa", value: $breakMinutes, range: 1...60, step: 1, unit: "min")
+                stepperRow("Session", value: $sessionMinutes, range: 1...240, step: 1, unit: "min")
+                stepperRow("Break", value: $breakMinutes, range: 1...60, step: 1, unit: "min")
             } header: {
-                Text("Durata")
+                Text("Duration")
             } footer: {
-                footnote("La sessione parte al primo tasto o clic. Quando finisce ricevi un avviso, ripetuto ogni minuto finché continui a lavorare.")
+                footnote("The session starts at the first keystroke or click. When it ends you get an alert, repeated every minute while you keep working.")
             }
 
             Section {
-                stepperRow("Pausa dopo", value: $idleSeconds, range: 10...900, step: 10, unit: "s")
+                stepperRow("Pause after", value: $idleSeconds, range: 10...900, step: 10, unit: "s")
             } header: {
-                Text("Inattività")
+                Text("Idle")
             } footer: {
-                footnote("Dopo questi secondi senza tastiera, mouse o trackpad il tempo conta come pausa, anche a metà sessione. Se la pausa arriva alla durata impostata, la sessione successiva riparte da zero; se torni prima, riprende da dove era.")
+                footnote("After this many seconds without keyboard, mouse or trackpad, the time counts as a break, even mid-session. If the break reaches its length, the next session starts from zero; if you come back sooner, it picks up where it left off.")
             }
 
             Section {
-                Toggle("Apri all'accesso", isOn: Binding(
+                Toggle("Open at login", isOn: Binding(
                     get: { launchAtLogin },
                     set: { enabled in
                         LoginItem.set(enabled)
@@ -44,7 +45,7 @@ struct SettingsView: View {
         }
     }
 
-    private func footnote(_ text: String) -> some View {
+    private func footnote(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.callout)
             .foregroundStyle(.secondary)
@@ -53,10 +54,10 @@ struct SettingsView: View {
             .padding(.horizontal, 10)
     }
 
-    private func stepperRow(_ title: String, value: Binding<Int>, range: ClosedRange<Int>, step: Int, unit: String) -> some View {
+    private func stepperRow(_ title: LocalizedStringKey, value: Binding<Int>, range: ClosedRange<Int>, step: Int, unit: String) -> some View {
         LabeledContent(title) {
             HStack(spacing: 10) {
-                Text("\(value.wrappedValue) \(unit)")
+                Text(verbatim: "\(value.wrappedValue) \(unit)")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 Stepper(title, value: value, in: range, step: step)

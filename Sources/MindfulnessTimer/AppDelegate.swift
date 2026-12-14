@@ -37,11 +37,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         status.isEnabled = false
         menu.addItem(status)
         menu.addItem(.separator())
-        menu.addItem(item("Ricomincia sessione", #selector(resetSession)))
-        menu.addItem(item(Preferences.showWidget ? "Nascondi riquadro" : "Mostra riquadro", #selector(toggleWidget)))
+        menu.addItem(item(String(localized: "Restart session"), #selector(resetSession)))
+        menu.addItem(item(Preferences.showWidget ? String(localized: "Hide widget") : String(localized: "Show widget"), #selector(toggleWidget)))
         menu.addItem(.separator())
-        menu.addItem(item("Impostazioni…", #selector(openSettings), key: ","))
-        let quit = NSMenuItem(title: "Esci da Mindfulness Timer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(item(String(localized: "Settings…"), #selector(openSettings), key: ","))
+        let quit = NSMenuItem(title: String(localized: "Quit Mindfulness Timer"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
         menu.addItem(quit)
         return menu
@@ -69,7 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openSettings() {
         if settingsWindow == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            window.title = "Impostazioni"
+            window.title = String(localized: "Settings")
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.center()

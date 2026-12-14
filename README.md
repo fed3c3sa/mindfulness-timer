@@ -39,7 +39,7 @@ Tip: set the break length shorter than the idle threshold and any idle stretch c
 | Pause after | 60 s without input |
 | Open at login | on |
 
-The interface is in Italian.
+The interface is in English and Italian.
 
 ## Privacy
 
